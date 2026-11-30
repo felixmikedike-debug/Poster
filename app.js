@@ -1366,6 +1366,14 @@ loadQueue()
   .then(() => processDueJobs()) // in case any persisted jobs were already due at boot
   .then(() => {
     setInterval(processDueJobs, 30 * 1000); // check for due jobs every 30s
+   app.get("/ping", (req, res) => {
+  res.json({
+    success: true,
+    message: "Server is alive",
+    timestamp: new Date().toISOString()
+  });
+});
+   
     app.listen(PORT, () => {
       console.log(`Marketing poster generator running at http://localhost:${PORT}`);
     });
